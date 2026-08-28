@@ -3,3 +3,8 @@ build/
 dist/
 *.spec
 __pycache__/
+*.docx
+*.xlsx
+*.txt
+generate_docs.py
+.gitignore
