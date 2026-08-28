@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PROUSB - File Share & Transfer</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 20px auto;
+        max-width: 850px;
+        background-color: #f4f4f9;
+        color: #333;
+      }
+      h2 {
+        text-align: center;
+      }
+
+      .drop-zone {
+        border: 2px dashed #007bff;
+        border-radius: 8px;
+        padding: 25px;
+        text-align: center;
+        background: #fff;
+        cursor: pointer;
+        margin-bottom: 25px;
+        transition: 0.3s;
+      }
+      .drop-zone.dragover {
+        background: #e3f2fd;
+        border-color: #0056b3;
+      }
+      .drop-zone p {
+        margin: 0;
+        font-size: 16px;
+        color: #555;
+      }
+      .drop-zone input[type="file"] {
+        display: none;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+      th,
+      td {
+        padding: 12px 15px;
+        border-bottom: 1px solid #ddd;
+        text-align: left;
+      }
+      th {
+        background-color: #007bff;
+        color: white;
+      }
+
+      button,
+      a.btn {
+        padding: 6px 12px;
+        text-decoration: none;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14px;
+        display: inline-block;
+        margin: 2px;
+      }
+      .btn-download {
+        background-color: #28a745;
+        color: white;
+      }
+      .btn-rename {
+        background-color: #ffc107;
+        color: black;
+      }
+      .btn-delete {
+        background-color: #dc3545;
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>PROUSB Shared Folder</h2>
+
+    <!-- Upload / Drop Zone -->
+    <div class="drop-zone" id="dropZone">
+      <p>📁 <b>Drag & Drop files here</b> or <u>Click to Browse & Upload</u></p>
+      <input type="file" id="fileInput" multiple />
+    </div>
+
+    <!-- Files Table -->
+    <table>
+      <thead>
+        <tr>
+          <th>File / Folder Name</th>
+          <th style="width: 120px">Size</th>
+          <th style="width: 230px">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for file in files %}
+        <tr>
+          <td>{{ file.name }}</td>
+          <td><b>{{ file.size }}</b></td>
+          <td>
+            {% if not file.is_folder %}
+            <a href="/download/{{ file.name }}" class="btn btn-download"
+              >Download</a
+            >
+            {% endif %}
+            <button
+              class="btn btn-rename"
+              onclick="renameFile('{{ file.name }}')"
+            >
+              Rename
+            </button>
+            <button
+              class="btn btn-delete"
+              onclick="deleteFile('{{ file.name }}')"
+            >
+              Delete
+            </button>
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="3" style="text-align: center; color: gray">
+            Folder is empty. Upload some files!
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <script>
+      const dropZone = document.getElementById("dropZone");
+      const fileInput = document.getElementById("fileInput");
+
+      dropZone.addEventListener("click", () => fileInput.click());
+
+      fileInput.addEventListener("change", () => {
+        if (fileInput.files.length > 0) uploadFiles(fileInput.files);
+      });
+
+      dropZone.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        dropZone.classList.add("dragover");
+      });
+
+      dropZone.addEventListener("dragleave", () =>
+        dropZone.classList.remove("dragover"),
+      );
+
+      dropZone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dropZone.classList.remove("dragover");
+        if (e.dataTransfer.files.length > 0) uploadFiles(e.dataTransfer.files);
+      });
+
+      function uploadFiles(files) {
+        let formData = new FormData();
+        for (let i = 0; i < files.length; i++) {
+          formData.append("files", files[i]);
+        }
+        dropZone.querySelector("p").innerText = "⏳ Uploading, please wait...";
+
+        fetch("/upload", { method: "POST", body: formData })
+          .then((res) => res.json())
+          .then(() => window.location.reload())
+          .catch(() => {
+            alert("Upload failed!");
+            window.location.reload();
+          });
+      }
+
+      function deleteFile(filename) {
+        if (confirm("Are you sure you want to delete: " + filename + "?")) {
+          fetch("/delete/" + filename, { method: "POST" }).then(() =>
+            window.location.reload(),
+          );
+        }
+      }
+
+      function renameFile(oldName) {
+        let newName = prompt("Enter new name:", oldName);
+        if (newName && newName !== oldName) {
+          fetch("/rename", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ old_name: oldName, new_name: newName }),
+          }).then(() => window.location.reload());
+        }
+      }
+    </script>
+  </body>
+</html>
