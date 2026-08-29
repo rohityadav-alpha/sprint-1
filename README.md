@@ -56,47 +56,47 @@ By combining a native **Tkinter** desktop interface with a background **Flask** 
 ## System Architecture
 
 ```
-                         +-------------------------------------------------------------------------+
-                         |                              HOST MACHINE                               |
-                         |                                                                         |
-                         |  +-------------------------------------------------------------------+  |
-                         |  |                     Tkinter Desktop GUI                           |  |
-                         |  |  - Folder Selector Dialog                                         |  |
-                         |  |  - Server Control (Start / Stop)                                  |  |
-                         |  |  - IP Resolver & QR Code Generator (qrcode + PIL)                 |  |
-                         |  +---------------------------------+---------------------------------+  |
-                         |                                    | Controls Thread                    |
-                         |                                    v                                    |
-                         |  +-------------------------------------------------------------------+  |
-                         |  |                   Flask HTTP Server (Port 8080)                   |  |
-                         |  |                   Managed via ServerThread (Werkzeug)             |  |
-                         |  |  - Route: /                 -> List Files & Render UI             |  |
-                         |  |  - Route: /download/<file>  -> Binary Stream Download             |  |
-                         |  |  - Route: /upload           -> Multi-part Form Upload Handler     |  |
-                         |  |  - Route: /delete/<file>    -> File System Removal                |  |
-                         |  |  - Route: /rename           -> File System Rename                 |  |
-                         |  +---------------------------------+---------------------------------+  |
-                         |                                    | Direct Disk Access                 |
-                         |                                    v                                    |
-                         |  +-------------------------------------------------------------------+  |
-                         |  |                     Selected Local Directory                      |  |
-                         |  +-------------------------------------------------------------------+  |
-                         +------------------------------------+------------------------------------+
-                                                              |
-                                                   Local Network (LAN / Wi-Fi)
-                                                   Port 8080 HTTP Protocol
-                                                              |
-                         +------------------------------------+------------------------------------+
-                         |                         CLIENT DEVICES                                  |
-                         |         (Smartphones, Tablets, Laptops, Other Desktops)                 |
-                         |                                                                         |
-                         |  +-------------------------------------------------------------------+  |
-                         |  |                         Web Browser                               |  |
-                         |  |  - Scans QR code or navigates to http://<Host-IP>:8080            |  |
-                         |  |  - Interacts with HTML5 / Vanilla JS Responsive Web Portal        |  |
-                         |  |  - Performs Downloads, Uploads, Renames, Deletions via Fetch API  |  |
-                         |  +-------------------------------------------------------------------+  |
-                         +-------------------------------------------------------------------------+
+                   +-------------------------------------------------------------------------+
+                   |                              HOST MACHINE                               |
+                   |                                                                         |
+                   |  +-------------------------------------------------------------------+  |
+                   |  |                     Tkinter Desktop GUI                           |  |
+                   |  |  - Folder Selector Dialog                                         |  |
+                   |  |  - Server Control (Start / Stop)                                  |  |
+                   |  |  - IP Resolver & QR Code Generator (qrcode + PIL)                 |  |
+                   |  +---------------------------------+---------------------------------+  |
+                   |                                    | Controls Thread                    |
+                   |                                    v                                    |
+                   |  +-------------------------------------------------------------------+  |
+                   |  |                   Flask HTTP Server (Port 8080)                   |  |
+                   |  |                   Managed via ServerThread (Werkzeug)             |  |
+                   |  |  - Route: /                 -> List Files & Render UI             |  |
+                   |  |  - Route: /download/<file>  -> Binary Stream Download             |  |
+                   |  |  - Route: /upload           -> Multi-part Form Upload Handler     |  |
+                   |  |  - Route: /delete/<file>    -> File System Removal                |  |
+                   |  |  - Route: /rename           -> File System Rename                 |  |
+                   |  +---------------------------------+---------------------------------+  |
+                   |                                    | Direct Disk Access                 |
+                   |                                    v                                    |
+                   |  +-------------------------------------------------------------------+  |
+                   |  |                     Selected Local Directory                      |  |
+                   |  +-------------------------------------------------------------------+  |
+                   +------------------------------------+------------------------------------+
+                                                        |
+                                             Local Network (LAN / Wi-Fi)
+                                             Port 8080 HTTP Protocol
+                                                        |
+                   +------------------------------------+------------------------------------+
+                   |                         CLIENT DEVICES                                  |
+                   |         (Smartphones, Tablets, Laptops, Other Desktops)                 |
+                   |                                                                         |
+                   |  +-------------------------------------------------------------------+  |
+                   |  |                         Web Browser                               |  |
+                   |  |  - Scans QR code or navigates to http://<Host-IP>:8080            |  |
+                   |  |  - Interacts with HTML5 / Vanilla JS Responsive Web Portal        |  |
+                   |  |  - Performs Downloads, Uploads, Renames, Deletions via Fetch API  |  |
+                   |  +-------------------------------------------------------------------+  |
+                   +-------------------------------------------------------------------------+
 ```
 
 ---
