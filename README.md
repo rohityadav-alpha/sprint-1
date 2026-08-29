@@ -25,7 +25,6 @@
 - [Network and Firewall Configuration](#network-and-firewall-configuration)
 - [Troubleshooting and Common Issues](#troubleshooting-and-common-issues)
 - [Security Considerations](#security-considerations)
-- [License](#license)
 
 ---
 
@@ -106,14 +105,14 @@ By combining a native **Tkinter** desktop interface with a background **Flask** 
 
 ### Core Technologies
 
-| Layer | Technology | Purpose |
-| :--- | :--- | :--- |
-| **GUI Framework** | `tkinter` (Python Standard Library) | Native desktop user interface and controls |
-| **Backend Framework** | `Flask` + `Werkzeug` | Local HTTP API, template rendering, and file streaming |
-| **Image & QR Processing** | `qrcode` + `Pillow (PIL)` | QR code generation and rendering inside Tkinter |
-| **System & Networking** | `socket`, `ctypes`, `threading`, `os`, `sys` | Local IP extraction, Windows process ID, thread management |
-| **Frontend Web Client** | HTML5, CSS3, Vanilla JavaScript | Client UI, drag-and-drop listeners, asynchronous fetch requests |
-| **Packaging** | `PyInstaller` | Bundles Python runtime, assets, and dependencies into a single executable |
+| Layer                     | Technology                                   | Purpose                                                                   |
+| :------------------------ | :------------------------------------------- | :------------------------------------------------------------------------ |
+| **GUI Framework**         | `tkinter` (Python Standard Library)          | Native desktop user interface and controls                                |
+| **Backend Framework**     | `Flask` + `Werkzeug`                         | Local HTTP API, template rendering, and file streaming                    |
+| **Image & QR Processing** | `qrcode` + `Pillow (PIL)`                    | QR code generation and rendering inside Tkinter                           |
+| **System & Networking**   | `socket`, `ctypes`, `threading`, `os`, `sys` | Local IP extraction, Windows process ID, thread management                |
+| **Frontend Web Client**   | HTML5, CSS3, Vanilla JavaScript              | Client UI, drag-and-drop listeners, asynchronous fetch requests           |
+| **Packaging**             | `PyInstaller`                                | Bundles Python runtime, assets, and dependencies into a single executable |
 
 ### Python Dependencies Summary
 
@@ -282,13 +281,13 @@ dist/PROUSB.exe
 
 ## API and Route Specifications
 
-| Method | Endpoint | Description | Request Body / Parameters | Response |
-| :--- | :--- | :--- | :--- | :--- |
-| `GET` | `/` | Renders the web file manager dashboard | None | HTML Webpage |
-| `GET` | `/download/<filename>` | Streams file to client as attachment | URL parameter: `filename` | Binary File Stream |
-| `POST` | `/upload` | Receives and writes uploaded files | `multipart/form-data` (`files[]`) | `{"status": "success"}` or `400 Error` |
-| `POST` | `/delete/<filename>` | Deletes target file or empty folder | URL parameter: `filename` | `{"status": "success"}` |
-| `POST` | `/rename` | Renames an existing file or directory | `application/json` (`{old_name, new_name}`) | `{"status": "success"}` |
+| Method | Endpoint               | Description                            | Request Body / Parameters                   | Response                               |
+| :----- | :--------------------- | :------------------------------------- | :------------------------------------------ | :------------------------------------- |
+| `GET`  | `/`                    | Renders the web file manager dashboard | None                                        | HTML Webpage                           |
+| `GET`  | `/download/<filename>` | Streams file to client as attachment   | URL parameter: `filename`                   | Binary File Stream                     |
+| `POST` | `/upload`              | Receives and writes uploaded files     | `multipart/form-data` (`files[]`)           | `{"status": "success"}` or `400 Error` |
+| `POST` | `/delete/<filename>`   | Deletes target file or empty folder    | URL parameter: `filename`                   | `{"status": "success"}`                |
+| `POST` | `/rename`              | Renames an existing file or directory  | `application/json` (`{old_name, new_name}`) | `{"status": "success"}`                |
 
 ---
 
